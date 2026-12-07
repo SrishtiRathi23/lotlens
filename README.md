@@ -3,7 +3,7 @@
 Tek-Qubit: Women of Impact 2026 · Theme 2 · Days to Sell Anomaly Explainer
 Team Hackfinity (MAIT, Delhi): Srishti Rathi, Janhvi Pareek
 
-Live demo: _add the URL after deploying_   |   Demo video (3 min): _add the link_   |   GitHub: _add the link_
+Live demo: _add the URL after deploying_   |   Demo video (3 min): _add the link_   |   GitHub: https://github.com/SrishtiRathi23/lotlens
 
 ## What it does
 
@@ -166,6 +166,8 @@ by FastAPI in stage 2) and runs it at http://localhost:8080. `render.yaml` deplo
 Render's free tier and generates an `ADMIN_TOKEN`. Free hosts sleep when idle, so open the URL a few
 minutes before judging. `make zip` writes `Hackfinity_Theme2_LotLens.zip` without secrets,
 `node_modules`, build output or the full build database, and checks it stays under 20 MB.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/SrishtiRathi23/lotlens)
 
 ## Guardrails and limitations
 
