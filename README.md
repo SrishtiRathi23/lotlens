@@ -3,7 +3,7 @@
 Tek-Qubit: Women of Impact 2026 · Theme 2 · Days to Sell Anomaly Explainer
 Team Hackfinity (MAIT, Delhi): Srishti Rathi, Janhvi Pareek
 
-Live demo: _add the URL after deploying_   |   Demo video (3 min): _add the link_   |   GitHub: https://github.com/SrishtiRathi23/lotlens
+Live demo: https://lotlens-beryl.vercel.app   |   Demo video (3 min): _add the link_   |   GitHub: https://github.com/SrishtiRathi23/lotlens
 
 ## What it does
 
