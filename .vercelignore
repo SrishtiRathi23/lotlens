@@ -1,6 +1,6 @@
 # What `vercel deploy` from this folder must never upload: the same rules as .gitignore
 # (no secrets, raw data, build database or local environments), plus files the app does not need.
-.env
+.env*
 *.key
 .claude/
 .vscode/

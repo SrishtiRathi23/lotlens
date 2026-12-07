@@ -1,5 +1,7 @@
-# secrets
+# secrets (.env.local holds the Vercel CLI's OIDC token)
 .env
+.env.*
+!.env.example
 *.key
 
 # local editor and agent settings, Vercel CLI link
