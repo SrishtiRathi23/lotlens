@@ -1,6 +1,6 @@
 """Builds the submission ZIP (PRD 13) from this folder, with or without git.
 
-Leaves out node_modules/, .venv/, __pycache__/, dist/, .env and keys, logs, the raw downloads and the
+Leaves out node_modules/, .venv/, __pycache__/, dist/, .vercel/, .env and keys, logs, the raw downloads and the
 full build database; refuses to write the ZIP if any file looks like it holds an API key or the ZIP
 is over 20 MB. Run: python scripts/make_zip.py
 """
@@ -15,7 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "Hackfinity_Theme2_LotLens.zip"
 LIMIT_MB = 20
 
-SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache", "dist", ".claude", ".idea", ".vscode"}
+SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache", "dist", ".claude", ".idea", ".vscode",
+             ".vercel"}   # .vercel/ is the local Vercel CLI link
 SKIP_PATHS = {"data/raw", "data/build"}
 SKIP_SUFFIXES = {".pyc", ".log", ".key", ".pem", ".tsbuildinfo", ".zip"}
 SKIP_NAMES = {".DS_Store", "Thumbs.db", "lotlens_runtime.db"}
