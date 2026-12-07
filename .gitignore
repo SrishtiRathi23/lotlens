@@ -2,8 +2,9 @@
 .env
 *.key
 
-# local editor and agent settings
+# local editor and agent settings, Vercel CLI link
 .claude/
+.vercel/
 .vscode/
 .idea/
 

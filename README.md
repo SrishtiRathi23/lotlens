@@ -167,6 +167,11 @@ Render's free tier and generates an `ADMIN_TOKEN`. Free hosts sleep when idle, s
 minutes before judging. `make zip` writes `Hackfinity_Theme2_LotLens.zip` without secrets,
 `node_modules`, build output or the full build database, and checks it stays under 20 MB.
 
+**Vercel** (the live demo): `pyproject.toml` and `vercel.json` run the same FastAPI app as one Vercel
+Function on Python 3.12, and the build step builds the React app, which FastAPI serves from the same
+URL. Set `ADMIN_TOKEN` in the project's environment variables. Demo edits live in the function's
+temporary copy of the database, so they also reset when Vercel restarts the function.
+
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/SrishtiRathi23/lotlens)
 
 ## Guardrails and limitations

@@ -1,0 +1,27 @@
+# Vercel deployment settings (https://vercel.com/docs/frameworks/backend/fastapi).
+# Vercel installs the dependencies below; local runs and the Docker image use backend/requirements.txt.
+# Keep the two lists the same (backend/tests/test_deploy_config.py checks this).
+[project]
+name = "lotlens"
+version = "1.0.0"
+description = "Explains why a used car is aging past its expected days to sell. Never sets a price."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.165.2",
+    "uvicorn==0.55.0",
+    "pydantic==2.14.4",
+    "numpy==2.4.6",
+    "scipy==1.17.1",
+    "PyYAML==6.0.4",
+    "pillow==13.0.0",
+    "python-multipart==0.0.34",
+    "google-genai==3.7.0",
+]
+
+[tool.vercel]
+# the FastAPI app in backend/app/main.py; it serves /api and the built React app from one URL
+entrypoint = "backend.app.main:app"
+
+[tool.vercel.scripts]
+# builds the React app into frontend/dist, which the FastAPI app serves
+build = "cd frontend && npm ci --include=dev --no-audit --no-fund && npm run build"
