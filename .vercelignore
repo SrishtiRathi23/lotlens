@@ -1,0 +1,25 @@
+# What `vercel deploy` from this folder must never upload: the same rules as .gitignore
+# (no secrets, raw data, build database or local environments), plus files the app does not need.
+.env
+*.key
+.claude/
+.vscode/
+.idea/
+.vercel/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+frontend/dist/
+dist/
+data/raw/
+data/build/
+*.log
+*.tsbuildinfo
+*.zip
+lotlens_runtime.db
+.DS_Store
+Thumbs.db
+docs/screenshots/
+deck/
