@@ -1,0 +1,119 @@
+# Feature vocabulary used by the listing-completeness check (PRD 7.4) and by the
+# LLM post-check (PRD 8). One canonical name per feature.
+#
+#   synonyms       : phrases that count as "this feature is mentioned" in a description
+#                    (case-insensitive, matched on word boundaries)
+#   option_aliases : raw strings from a listing's options field that mean this feature
+#
+# A feature counts as "listed" if any synonym appears in the description.
+
+features:
+  AWD:
+    synonyms: ["awd", "all-wheel drive", "all wheel drive", "all-wheel-drive", "4motion", "quattro", "xdrive", "4matic", "sh-awd", "symmetrical all-wheel"]
+    option_aliases: ["AWD", "All Wheel Drive", "All-Wheel Drive"]
+  4WD:
+    synonyms: ["4wd", "4x4", "four-wheel drive", "four wheel drive", "4-wheel drive"]
+    option_aliases: ["4WD", "4x4", "Four Wheel Drive", "Four-Wheel Drive"]
+  Sunroof:
+    synonyms: ["sunroof", "moonroof", "sun roof", "moon roof", "panoramic roof", "panoramic sunroof", "power moonroof"]
+    option_aliases: ["Sunroof/Moonroof", "Sunroof", "Moonroof", "Panoramic Roof"]
+  Apple CarPlay:
+    synonyms: ["carplay", "apple carplay", "car play"]
+    option_aliases: ["CarPlay", "Apple CarPlay"]
+  Android Auto:
+    synonyms: ["android auto"]
+    option_aliases: ["Android Auto"]
+  Backup camera:
+    synonyms: ["backup camera", "back-up camera", "back up camera", "rear camera", "rearview camera", "rear-view camera", "rear view camera", "reverse camera", "reversing camera"]
+    option_aliases: ["Backup Camera", "Rear View Camera", "Rearview Camera"]
+  Bluetooth:
+    synonyms: ["bluetooth"]
+    option_aliases: ["Bluetooth"]
+  Heated seats:
+    synonyms: ["heated seats", "heated front seats", "heated seat", "heated leather seats", "heated rear seats"]
+    option_aliases: ["Heated Seats"]
+  Leather seats:
+    synonyms: ["leather seats", "leather seating", "leather interior", "leather upholstery", "leather-trimmed seats", "leather trimmed seats"]
+    option_aliases: ["Leather Seats", "Leather Interior"]
+  Navigation:
+    synonyms: ["navigation", "nav system", "gps navigation", "built-in gps"]
+    option_aliases: ["Navigation System", "Navigation"]
+  Blind-spot monitoring:
+    synonyms: ["blind spot", "blind-spot", "blis"]
+    option_aliases: ["Blind Spot Monitoring", "Blind Spot Monitor"]
+  Adaptive cruise control:
+    synonyms: ["adaptive cruise", "radar cruise", "dynamic radar cruise", "intelligent cruise"]
+    option_aliases: ["Adaptive Cruise Control"]
+  Lane keeping assist:
+    synonyms: ["lane keep", "lane-keep", "lane keeping", "lane departure", "lane centering", "lane assist", "lane-keeping"]
+    option_aliases: ["Lane Keeping Assist", "Lane Departure Warning"]
+  Automatic emergency braking:
+    synonyms: ["automatic emergency braking", "emergency braking", "collision mitigation", "pre-collision", "forward collision", "collision warning", "front assist", "city safety"]
+    option_aliases: ["Automatic Emergency Braking", "Forward Collision Warning"]
+  Rear cross-traffic alert:
+    synonyms: ["rear cross traffic", "rear cross-traffic", "cross-traffic alert", "cross traffic alert"]
+    option_aliases: ["Rear Cross Traffic Alert"]
+  Push-button start:
+    synonyms: ["push-button start", "push button start", "keyless ignition", "keyless start", "push-to-start", "push to start", "start/stop button"]
+    option_aliases: ["Push Button Start", "Keyless Start"]
+  Keyless entry:
+    synonyms: ["keyless entry", "smart key", "smart entry", "proximity key", "keyless access", "comfort access"]
+    option_aliases: ["Keyless Entry"]
+  Remote start:
+    synonyms: ["remote start", "remote engine start", "remote starter"]
+    option_aliases: ["Remote Start"]
+  Parking sensors:
+    synonyms: ["parking sensors", "park assist", "parking assist", "park distance", "parking aid"]
+    option_aliases: ["Parking Sensors", "Park Assist"]
+  Third-row seating:
+    synonyms: ["third row", "third-row", "3rd row", "3rd-row", "seven passenger", "eight passenger", "7-passenger", "8-passenger", "7 passenger", "8 passenger"]
+    option_aliases: ["Third Row Seating", "3rd Row Seating"]
+  Alloy wheels:
+    synonyms: ["alloy wheels", "alloy wheel", "aluminum wheels", "alloy rims"]
+    option_aliases: ["Alloy Wheels", "Premium Wheels", "Chrome Wheels"]
+  Tow package:
+    synonyms: ["tow package", "towing package", "trailer hitch", "tow hitch", "trailer tow", "trailering package"]
+    option_aliases: ["Tow Package", "Trailer Package", "Towing Package"]
+  Multi-zone climate control:
+    synonyms: ["dual-zone", "dual zone", "tri-zone", "multi-zone", "automatic climate control", "dual climate"]
+    option_aliases: ["Multi Zone Climate Control"]
+  Automatic high beams:
+    synonyms: ["automatic high beam", "automatic high beams", "auto high beam", "auto high beams", "automatic high-beam", "adaptive headlights", "adaptive driving beam", "auto high-beam"]
+    option_aliases: ["Automatic High Beams"]
+  Turbocharged engine:
+    synonyms: ["turbo", "turbocharged", "ecoboost", "twin-turbo", "twin turbo"]
+    option_aliases: ["Turbo"]
+  V6 engine:
+    synonyms: ["v6", "v-6", "6-cylinder", "six-cylinder", "6 cylinder", "six cylinder"]
+    option_aliases: ["V6"]
+  V8 engine:
+    synonyms: ["v8", "v-8", "8-cylinder", "eight-cylinder", "8 cylinder", "hemi"]
+    option_aliases: ["V8"]
+  Hybrid powertrain:
+    synonyms: ["hybrid"]
+    option_aliases: ["Hybrid"]
+  Electric powertrain:
+    synonyms: ["electric vehicle", "electric powertrain", "all-electric", "fully electric", "battery-electric", "battery electric", "ev"]
+    option_aliases: ["Electric"]
+  Diesel engine:
+    synonyms: ["diesel", "turbodiesel", "duramax", "cummins", "powerstroke", "power stroke"]
+    option_aliases: ["Diesel"]
+
+# NHTSA vPIC decode fields that turn into features when their value is "Standard"
+# (PRD 7.4: features come from the options field and from VIN decode fields).
+vin_standard_fields:
+  AdaptiveCruiseControl: Adaptive cruise control
+  BlindSpotMon: Blind-spot monitoring
+  CIB: Automatic emergency braking
+  DynamicBrakeSupport: Automatic emergency braking
+  PedestrianAutomaticEmergencyBraking: Automatic emergency braking
+  ForwardCollisionWarning: Automatic emergency braking
+  LaneKeepSystem: Lane keeping assist
+  LaneCenteringAssistance: Lane keeping assist
+  LaneDepartureWarning: Lane keeping assist
+  RearCrossTrafficAlert: Rear cross-traffic alert
+  RearVisibilitySystem: Backup camera
+  ParkAssist: Parking sensors
+  KeylessIgnition: Push-button start
+  SemiautomaticHeadlampBeamSwitching: Automatic high beams
+  AdaptiveDrivingBeam: Automatic high beams

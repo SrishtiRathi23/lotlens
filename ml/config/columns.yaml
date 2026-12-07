@@ -1,0 +1,88 @@
+# Source column mapping (PRD 6): every source is renamed to these canonical names in one place.
+#
+# Canonical columns: listing_id, vin, make, model, year, trim, body, mileage, price,
+# description, options, photo_count, drivetrain, colour, fuel, transmission, zip, lat, lon
+#
+# build_dataset.py --source kaggle   uses the PRD's dataset (needs a Kaggle account to download)
+# build_dataset.py --source open     uses openly downloadable 2026 data (default; no account needed)
+
+kaggle:
+  # Kaggle "US Used Cars Dataset" (CarGurus listings, 3M rows x 66 columns), ~10 GB CSV.
+  # Download: kaggle datasets download -d ananaymital/us-used-cars-dataset  -> data/raw/used_cars_data.csv
+  file: data/raw/used_cars_data.csv
+  chunk_rows: 200000
+  columns:
+    listing_id: listing_id
+    vin: vin
+    make: make_name
+    model: model_name
+    year: year
+    trim: trim_name
+    body: body_type
+    mileage: mileage
+    price: price
+    is_new: is_new
+    description: description
+    options: major_options
+    drivetrain: wheel_system
+    colour: exterior_color
+    fuel: fuel_type
+    transmission: transmission
+    zip: dealer_zip
+    lat: latitude
+    lon: longitude
+    days_on_market: daysonmarket
+    listed_date: listed_date
+    main_picture_url: main_picture_url
+    city: city
+    franchise_dealer: franchise_dealer
+    seller_id: sp_id
+
+open:
+  # Cars.com US used-car market snapshot, 1.6M listings with VINs (Oct 2026), CC BY 4.0.
+  # https://huggingface.co/datasets/KTHESAT/usa-used-car-market-cars-com
+  file: data/raw/carscom_us_1_6m.parquet
+  url: https://huggingface.co/datasets/KTHESAT/usa-used-car-market-cars-com/resolve/main/usa_used_cars_carscom_1_6m.parquet
+  columns:
+    listing_id: id
+    vin: vin
+    make: make
+    model: model
+    year: year
+    trim: trim
+    body: body_type
+    mileage: mileage_miles
+    price: price_usd
+    stock_type: stock_type
+    photo_count: images_count
+    drivetrain: drivetrain
+    colour: exterior_color
+    fuel: fuel
+    transmission: transmission
+    zip: seller_zip
+    seller_name: seller_name     # read only to drop it: a real dealer's name is never shown
+
+rebrowser:
+  # Rebrowser CarGurus sample (2026 listings), CC BY-NC 4.0. VIN and price are locked in the
+  # free sample, so it is used only for real description lengths, feature-mention rates and
+  # peer word counts (PRD 6: "use only for distributions").
+  # https://huggingface.co/datasets/rebrowser/carguruscom-dataset
+  dir: data/raw/rebrowser
+  url_pattern: https://huggingface.co/datasets/rebrowser/carguruscom-dataset/resolve/main/car-listings/data/{day}.parquet
+  first_day: "2026-10-24"
+  days: 30
+  columns:
+    listing_id: listingId
+    make: make
+    model: model
+    year: year
+    body: bodyStyle
+    mileage: mileage
+    description: description
+    options: options
+    photo_count: imagesCount
+
+geo:
+  # US Census 2024 ZCTA gazetteer (public domain): ZIP code -> latitude/longitude.
+  url: https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_zcta_national.zip
+  file: data/raw/geo/2024_Gaz_zcta_national.txt

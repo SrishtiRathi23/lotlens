@@ -1,0 +1,379 @@
+{
+  "generated_at": "2026-12-07 13:20",
+  "provenance": {
+    "source": "open",
+    "region": "Chicago metro",
+    "regional_pool": 64495,
+    "market_listings": 58495,
+    "description_reference": 28459,
+    "cars": {
+      "current": 1500,
+      "history": 6000
+    },
+    "vin_decoded_share": 1.0,
+    "simulated_description_share": 1.0,
+    "simulated_photo_count_share": 0.0,
+    "real": [
+      "VIN, year, make, model, trim, body, mileage, asking price, colour, drivetrain (cars.com listings)",
+      "Photo counts (cars.com listings)",
+      "Market comparables for price and photo count",
+      "Description lengths and feature-mention rates (real CarGurus descriptions, Rebrowser sample)",
+      "VIN decodes (NHTSA vPIC)"
+    ],
+    "simulated": [
+      "Purchase, repair, photo, listing and sale dates",
+      "Daily search views, listing views, leads and test drives",
+      "Photo angles, blur and lighting",
+      "Description text (written by the simulator from each car's real features)",
+      "#4521, the deck car: mileage, asking price, description and photo set are the team's demo listing",
+      "Ground-truth fault flags"
+    ],
+    "simulation": {
+      "fault_free_median_dts_km": 26.0,
+      "fault_free_n": 1698,
+      "all_sold_median_dts": 36.0,
+      "current_unsold_share": 0.4673333333333333,
+      "history_wholesale_share": 0.1245,
+      "fault_rates": {
+        "features_not_listed": 0.199,
+        "few_photos": 0.15,
+        "market_oversupply": 0.15,
+        "overpriced": 0.273,
+        "slow_lead_response": 0.099,
+        "slow_photos": 0.145,
+        "slow_recon": 0.212,
+        "thin_description": 0.019,
+        "weak_main_photo": 0.123
+      }
+    }
+  },
+  "models": {
+    "split": {
+      "rule": "80/20 by acquisition date",
+      "cutoff": "2026-08-05",
+      "train_n": 6000,
+      "test_n": 1500,
+      "test_sold_n": 799,
+      "test_censored_n": 701
+    },
+    "features": [
+      "vehicle_age",
+      "mileage_10k",
+      "log_price",
+      "log_supply",
+      "log_demand",
+      "body_Coupe",
+      "body_Hatchback",
+      "body_Minivan",
+      "body_Other",
+      "body_Pickup",
+      "body_SUV",
+      "body_Sedan",
+      "body_Van",
+      "body_Wagon",
+      "make_Ford",
+      "make_Chevrolet",
+      "make_Jeep",
+      "make_Honda",
+      "make_Nissan",
+      "make_Hyundai",
+      "make_Volkswagen",
+      "make_GMC",
+      "make_BMW",
+      "make_Toyota",
+      "make_Kia",
+      "make_Subaru"
+    ],
+    "models": [
+      {
+        "name": "flat_45_day_rule",
+        "label": "Flat 45-day rule (B0)",
+        "c_index": 0.5,
+        "mae_days_sold": 21.0,
+        "mean_prediction_days": 45.0
+      },
+      {
+        "name": "linear_regression_sold_only",
+        "label": "Linear regression, sold cars only (B1)",
+        "c_index": 0.569,
+        "mae_days_sold": 22.5,
+        "mean_prediction_days": 48.6
+      },
+      {
+        "name": "lightgbm_sold_only",
+        "label": "LightGBM, sold cars only (B2)",
+        "c_index": 0.55,
+        "mae_days_sold": 22.9,
+        "mean_prediction_days": 48.8
+      },
+      {
+        "name": "survival_weibull_aft",
+        "label": "Survival model, Weibull AFT (LotLens)",
+        "c_index": 0.571,
+        "mae_days_sold": 26.5,
+        "mean_prediction_days": 54.7
+      }
+    ],
+    "calibration": [
+      {
+        "decile": 1,
+        "n": 150,
+        "predicted_median": 33.3,
+        "actual_median_km": 29.0
+      },
+      {
+        "decile": 2,
+        "n": 150,
+        "predicted_median": 39.9,
+        "actual_median_km": 41.0
+      },
+      {
+        "decile": 3,
+        "n": 150,
+        "predicted_median": 43.7,
+        "actual_median_km": 40.0
+      },
+      {
+        "decile": 4,
+        "n": 150,
+        "predicted_median": 47.9,
+        "actual_median_km": 44.0
+      },
+      {
+        "decile": 5,
+        "n": 150,
+        "predicted_median": 51.4,
+        "actual_median_km": 44.0
+      },
+      {
+        "decile": 6,
+        "n": 150,
+        "predicted_median": 54.3,
+        "actual_median_km": 44.0
+      },
+      {
+        "decile": 7,
+        "n": 150,
+        "predicted_median": 57.8,
+        "actual_median_km": 52.0
+      },
+      {
+        "decile": 8,
+        "n": 150,
+        "predicted_median": 62.1,
+        "actual_median_km": 54.0
+      },
+      {
+        "decile": 9,
+        "n": 150,
+        "predicted_median": 69.5,
+        "actual_median_km": 69.0
+      },
+      {
+        "decile": 10,
+        "n": 150,
+        "predicted_median": 84.7,
+        "actual_median_km": 53.0
+      }
+    ],
+    "production_model": {
+      "name": "weibull_aft_all",
+      "n": 7500,
+      "median_expected_days": 53.0
+    },
+    "best_c_index_model": "survival_weibull_aft"
+  },
+  "early_catch": {
+    "definition": "Test cars (newest 20% by purchase date) that finished at least 10 days past expected; share flagged Late or At risk by a daily check between day 7 and day 15 of age.",
+    "n_cars": 267,
+    "lotlens": {
+      "rate": 0.479,
+      "label": "LotLens (expected days + journey check)"
+    },
+    "survival_late_flag_only": {
+      "rate": 0.0,
+      "label": "Late flag only (age > expected), no journey check"
+    },
+    "linear_regression_late_flag": {
+      "rate": 0.0,
+      "label": "Linear regression expected days, late flag only"
+    },
+    "flat_45_day_rule": {
+      "rate": 0.0,
+      "label": "Flat 45-day rule (flags nothing before day 45)"
+    },
+    "false_alarms": {
+      "n_cars": 622,
+      "rate": 0.342,
+      "definition": "Share of test cars that sold on time but were flagged by day 15"
+    }
+  },
+  "planted_faults": {
+    "definition": "Fault-free cars; exactly one fault planted (PRD 12 list), the car re-simulated with its own random seed and diagnosed unsold at 45 days of age (the repair delay at 14 days, while the car is still in preparation, because a delay that is over is reported as secondary by design).",
+    "car_source": "test split, topped up with older fault-free cars",
+    "n": 500,
+    "accuracy": 0.624,
+    "named_in_verdict": 0.852,
+    "no_verdict_share": 0.358,
+    "precision_when_named": 0.972,
+    "named_n": 321,
+    "note": "By the PRD's own numbers a planted 'features not listed' fault cuts leads by 20% (multiplier 0.8), while a step fails only below 0.60 of similar cars; it can therefore show as Weak at most, and LotLens reports it through the listing-completeness evidence card instead. Thin data on later steps (few leads) also makes LotLens answer 'No single broken step' rather than guess.",
+    "confusion_matrix": {
+      "step_1": {
+        "step_1": 83,
+        "step_2": 0,
+        "step_3": 0,
+        "step_4": 0,
+        "step_5": 0,
+        "none": 0
+      },
+      "step_2": {
+        "step_1": 0,
+        "step_2": 42,
+        "step_3": 0,
+        "step_4": 0,
+        "step_5": 0,
+        "none": 41
+      },
+      "step_3": {
+        "step_1": 0,
+        "step_2": 0,
+        "step_3": 79,
+        "step_4": 0,
+        "step_5": 0,
+        "none": 4
+      },
+      "step_4": {
+        "step_1": 0,
+        "step_2": 0,
+        "step_3": 0,
+        "step_4": 63,
+        "step_5": 8,
+        "none": 97
+      },
+      "step_5": {
+        "step_1": 0,
+        "step_2": 0,
+        "step_3": 0,
+        "step_4": 1,
+        "step_5": 45,
+        "none": 37
+      }
+    },
+    "per_fault": {
+      "few_photos": {
+        "step": 4,
+        "action": "drop photos to 5",
+        "n": 84,
+        "accuracy": 0.679,
+        "named_in_verdict": 0.94,
+        "skipped_not_plantable": 0
+      },
+      "features_not_listed": {
+        "step": 4,
+        "action": "strip features from the description",
+        "n": 84,
+        "accuracy": 0.071,
+        "named_in_verdict": 0.369,
+        "skipped_not_plantable": 16
+      },
+      "slow_recon": {
+        "step": 1,
+        "action": "add 12 repair days",
+        "n": 83,
+        "accuracy": 1.0,
+        "named_in_verdict": 1.0,
+        "skipped_not_plantable": 0
+      },
+      "overpriced": {
+        "step": 2,
+        "action": "asking price set 9% above the peer median",
+        "n": 83,
+        "accuracy": 0.506,
+        "named_in_verdict": 0.904,
+        "skipped_not_plantable": 0
+      },
+      "weak_main_photo": {
+        "step": 3,
+        "action": "cut click-through (blurry main photo)",
+        "n": 83,
+        "accuracy": 0.952,
+        "named_in_verdict": 1.0,
+        "skipped_not_plantable": 0
+      },
+      "slow_lead_response": {
+        "step": 5,
+        "action": "slow lead response",
+        "n": 83,
+        "accuracy": 0.542,
+        "named_in_verdict": 0.904,
+        "skipped_not_plantable": 0
+      }
+    },
+    "by_confidence": {
+      "High": {
+        "n": 212,
+        "accuracy": 0.901
+      },
+      "Medium": {
+        "n": 288,
+        "accuracy": 0.42
+      },
+      "Low": {
+        "n": 0,
+        "accuracy": null
+      }
+    },
+    "evidence_agreement": {
+      "definition": "Photos -> photo quality Weak/Poor; features -> listing completeness Weak/Poor; price -> price position Above/Well above.",
+      "n": 251,
+      "rate": 1.0,
+      "per_fault": {
+        "few_photos": 1.0,
+        "features_not_listed": 1.0,
+        "overpriced": 1.0
+      }
+    }
+  },
+  "honesty": {
+    "definition": "Live cars with their funnel data, peer data or both deleted must answer \"Not enough evidence\" and name no cause (and, without peers, every evidence card must say Not enough evidence).",
+    "n_cars": 200,
+    "variants": {
+      "funnel_deleted": {
+        "n": 200,
+        "passed": 200,
+        "rate": 1.0
+      },
+      "peers_deleted": {
+        "n": 200,
+        "passed": 200,
+        "rate": 1.0
+      },
+      "both_deleted": {
+        "n": 200,
+        "passed": 200,
+        "rate": 1.0
+      }
+    },
+    "rate": 1.0,
+    "failures": []
+  },
+  "no_price": {
+    "definition": "Every API response (cards, lists, peer prices, chat answers including price questions) and every drafted fix scanned for price recommendations.",
+    "responses_scanned": 385,
+    "drafts_scanned": 192,
+    "violations": 0,
+    "examples": []
+  },
+  "grounding": {
+    "definition": "Description drafts for 50 cars; every feature a draft names must be in the car's allowed features (options + VIN decode); no price or financing language.",
+    "n": 50,
+    "passed_post_check": 50,
+    "rate": 1.0,
+    "raw_llm_drafts_rejected": 0,
+    "draft_sources": {
+      "template": 50
+    },
+    "note": "No Gemini key was set when this ran, so every draft is the PRD fallback template."
+  }
+}

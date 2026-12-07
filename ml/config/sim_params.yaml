@@ -1,0 +1,93 @@
+# History simulator parameters (PRD section 6). Everything the simulator produces is
+# simulated data and is tagged sim_ in the database and "Simulated" in the UI.
+# Seeded and deterministic: the same inputs always give the same outputs.
+
+seed: 42
+today: "2026-12-04"           # the simulator's "today"; the app shows "Data as of Dec 4, 2026"
+
+region:                        # the demo dealer's market (open-data build)
+  name: "Chicago metro"
+  zip: "60601"
+  radius_miles: 150
+
+cohorts:
+  current:                     # Demo Motors' cars bought in the last 120 days (stock #4001-#5500)
+    n: 1500
+    acquired_window_days: 120
+    first_stock_number: 4001
+  history:                     # Demo Motors' older cars, used only to train the expected-days model
+    n: 6000
+    acquired_start: "2025-06-04"
+    acquired_end: "2026-08-05"
+
+wholesale_age_days: 150        # cars unsold at 150 days go to auction; the model sees them as censored
+holding_cost_per_day: 40       # NCM Associates estimate (config, PRD 7.2)
+
+# Hidden fault flags with ground truth (PRD 6). "random" faults are drawn with probability p;
+# "measured" faults are read from the listing itself.
+faults:
+  slow_recon:          {kind: random,   p: 0.20, step: 1}
+  slow_photos:         {kind: random,   p: 0.15, step: 1}
+  overpriced:          {kind: measured, step: 2, rule: "price >= 5% above peer median price"}
+  market_oversupply:   {kind: measured, step: 2, rule: "peer supply count in the top 15% of the region"}
+  weak_main_photo:     {kind: random,   p: 0.12, step: 3}
+  few_photos:          {kind: measured, p: 0.20, step: 4, rule: "photo count < 0.5 x peer median photo count (p is used only when the source has no real photo counts)"}
+  thin_description:    {kind: measured, step: 4, rule: "description < 60 words"}
+  features_not_listed: {kind: measured, step: 4, rule: ">= 2 known features missing from the description"}
+  slow_lead_response:  {kind: random,   p: 0.10, step: 5}
+
+thresholds:
+  overpriced_pct: 5.0
+  oversupply_top_share: 0.15
+  thin_words: 60
+  missing_features: 2
+  few_photos_ratio: 0.5
+
+# Days from purchase to a live listing (time to live = repair days + photo days).
+timing:
+  repair_days: [2, 6]
+  slow_repair_days: [8, 20]
+  photo_days: [1, 3]
+  slow_photo_days: [5, 10]
+
+# Daily shopper funnel once a car is live.
+#   search views ~ Poisson(srp_rate), listing views ~ Binomial(search views, ctr),
+#   leads ~ Binomial(listing views, lead_rate), test drives ~ Binomial(leads, test_drive_rate),
+#   and each test drive turns into a sale with probability sale_per_test_drive.
+funnel:
+  srp_per_day: 80
+  ctr: 0.25
+  lead_rate: 0.018
+  test_drive_rate: 0.45
+  sale_per_test_drive: 0.18
+  car_noise_sd: {srp: 0.12, ctr: 0.08, lead: 0.12}   # fixed per car (log scale)
+  effects:                                           # vehicle and market effects (log scale)
+    demand_elasticity: 0.6        # srp rate grows with the region demand index
+    supply_elasticity: -0.15      # more comparable cars nearby -> fewer views each
+    age_per_year: -0.03           # older cars get fewer search views
+    price_elasticity_lead: -0.30  # expensive cars convert fewer listing views into leads
+    mileage_per_10k_lead: -0.015
+    body: {SUV: 0.12, Pickup: 0.12, Sedan: -0.05, Hatchback: -0.05, Coupe: -0.15, Convertible: -0.25, Minivan: 0.0, Van: -0.10, Wagon: -0.10, Other: -0.10}
+    make: {Toyota: 0.12, Honda: 0.12, Lexus: 0.06, Subaru: 0.06, Mazda: 0.03, Kia: 0.02, Hyundai: 0.02, Jeep: -0.02, Nissan: -0.04, Chrysler: -0.10, Mitsubishi: -0.12, Fiat: -0.15, "Alfa Romeo": -0.15, Maserati: -0.20, Jaguar: -0.15, "Land Rover": -0.08}
+
+# Multipliers applied while a fault is active (PRD 6 table).
+fault_effects:
+  overpriced:          {srp: 0.5, ctr: 0.85}
+  market_oversupply:   {srp: 0.7}
+  weak_main_photo:     {ctr: 0.5}
+  few_photos:          {lead: 0.45}
+  thin_description:    {lead: 0.7}
+  features_not_listed: {lead: 0.8}
+  slow_lead_response:  {td: 0.4}
+
+# Photo simulation (the Kaggle source has no photo counts; the cars.com source does).
+photos:
+  typical_count: [15, 40]
+  low_count: [2, 8]
+
+# Simulated description writer (used only when the source has no real description).
+# Lengths and feature-mention rates are calibrated on real CarGurus descriptions (Rebrowser).
+description:
+  min_words: 25
+  max_words: 600
+  mention_rate: 0.85     # chance each known feature is mentioned, when not planting a fault

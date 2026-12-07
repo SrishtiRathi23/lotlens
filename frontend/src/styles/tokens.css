@@ -1,0 +1,28 @@
+/* "Daylight Lot" design tokens (PRD 10.1). Light theme only; no blue, indigo, violet or purple. */
+:root {
+  --canvas: #f4f3ef;
+  --surface: #ffffff;
+  --surface-raised: #fbfaf8;
+  --ink: #1d1c1a;
+  --ink-2: #5c5850;
+  --ink-3: #8c867c;
+  --line: #e4e0d8;
+  --green-700: #1f6f4a;
+  --green-500: #2e8b57;
+  --green-50: #e4f3ea;
+  --amber-500: #e39b12;
+  --amber-800: #8a5a00;
+  --amber-50: #fdf1d8;
+  --red-600: #c8372d;
+  --red-50: #fbe8e5;
+  --copper: #b5652b;
+  --olive: #7a8a3a;
+  --sand: #c9b48a;
+  --asphalt: #2b2a27;
+
+  /* Depth system: layered soft shadows, never hard drop shadows. */
+  --elev-1: 0 1px 2px rgba(29, 28, 26, 0.06), 0 2px 6px rgba(29, 28, 26, 0.05);
+  --elev-2: 0 2px 4px rgba(29, 28, 26, 0.06), 0 8px 20px rgba(29, 28, 26, 0.08), 0 24px 48px -12px rgba(29, 28, 26, 0.1);
+  --elev-3: 0 4px 8px rgba(29, 28, 26, 0.07), 0 16px 32px rgba(29, 28, 26, 0.1), 0 40px 80px -20px rgba(29, 28, 26, 0.16);
+  --bevel: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(29, 28, 26, 0.05);
+}

@@ -1,0 +1,115 @@
+# Hero cars (PRD 6, step 5): 10 hand-picked cars for the demo, varied makes, at least one
+# per failure type. build_dataset.py picks a real listing for each one from the regional
+# data using "pick"; simulate.py then applies the "scenario".
+#
+# #4521 is the Stage 2 deck example. Its SIMULATED values (age, timeline, funnel, peer funnel
+# medians, photo angles, expected days) are pinned below so the card shows the deck's numbers;
+# they stay badged "Simulated" and are listed in the diagnosis as pinned_fields. Real values
+# (comparable prices, peer photo counts, peer description lengths) are computed from the data
+# as for every other car. The car facts (mileage, price) and the listing text are the team's
+# demo listing for a real 2021 CR-V EX AWD VIN.
+#
+# Other heroes are not pinned: their scenario forces the fault being showcased (random faults
+# are random in the PRD anyway), keeps them unsold until today, and the simulator and
+# diagnoser do the rest.
+
+heroes:
+  - stock_id: "4521"
+    showcase: "Deck example: main problem Step 4, secondary Step 1"
+    pick: {make: Honda, model: CR-V, year: 2021, vin: 5J6RW2H57ML002229}
+    listing:
+      trim: EX AWD
+      mileage: 31200
+      price: 27450
+      description: >-
+        2021 Honda CR-V EX with 31,200 miles. Turbo engine, heated seats, backup camera,
+        Bluetooth, Android Auto, alloy wheels, push-button start, adaptive cruise, lane keeping
+        assist, blind spot monitoring, rear cross traffic alert, collision mitigation braking.
+        Very clean interior.
+      options: [Sunroof/Moonroof, CarPlay, Android Auto, Heated Seats, Alloy Wheels, Bluetooth, Backup Camera]
+      photos:
+        active:
+          - {angle: front three-quarter, caption: Front three-quarter}
+          - {angle: driver side profile, caption: Driver side}
+          - {angle: rear three-quarter, caption: Rear three-quarter, blur: high}
+          - {angle: odometer or instrument cluster, caption: Instrument cluster}
+          - {angle: wheel or tyre close-up, caption: Front wheel, blur: high}
+          - {angle: other, caption: Engine bay}
+        inactive:
+          - {angle: front seats and dashboard, caption: Front seats and dashboard}
+          - {angle: rear seats, caption: Rear seats}
+          - {angle: cargo area, caption: Cargo area}
+          - {angle: other, caption: Moonroof open}
+          - {angle: other, caption: Touchscreen with phone mirroring}
+          - {angle: other, caption: Passenger side}
+          - {angle: other, caption: Rear view}
+          - {angle: other, caption: Front view}
+          - {angle: other, caption: Headlight detail}
+          - {angle: other, caption: Steering wheel controls}
+          - {angle: other, caption: Climate controls}
+          - {angle: other, caption: Heated seat switches}
+          - {angle: other, caption: Door panel}
+          - {angle: other, caption: Rear cargo with seats folded}
+          - {angle: other, caption: Spare wheel well}
+          - {angle: other, caption: Key fob}
+          - {angle: other, caption: Tyre tread}
+          - {angle: other, caption: Roof rails}
+          - {angle: other, caption: Badge detail}
+          - {angle: other, caption: Rear seat legroom}
+          - {angle: other, caption: Center console}
+          - {angle: other, caption: Window sticker}
+    pinned:
+      age_days: 42
+      repair_days: 9
+      photo_days: 5
+      funnel: {srp: 1850, vdp: 410, leads: 2, test_drives: 0}
+      expected_days: 24
+      # Peer funnel medians (simulated): 1,700 search views over 28 live days, 390 listing views
+      # per 1,850 search views, 7 leads per 410 listing views (expected 7.3, p = 0.022).
+      peer_funnel: {level: 1, n: 31, srp_per_day: 60.7143, ctr: 0.210811, lead_rate: 0.0179,
+                    td_rate: 0.45, srp_total: 58000, ttl: 7, repair_days: 4, photo_days: 3}
+
+  - stock_id: "4188"
+    showcase: "Overpriced (real price well above comparables) -> Step 2"
+    pick: {make: Toyota, model: Camry, year_min: 2018, year_max: 2023, min_price_pct: 7.5}
+    scenario: {age_days: 46, faults: []}
+
+  - stock_id: "4263"
+    showcase: "Weak main photo -> Step 3"
+    pick: {make: Ford, model: F-150, year_min: 2018, year_max: 2023, min_photos: 25}
+    scenario: {age_days: 44, faults: [weak_main_photo]}
+
+  - stock_id: "4377"
+    showcase: "Slow lead response -> Step 5"
+    pick: {make: Jeep, model: Grand Cherokee, year_min: 2018, year_max: 2023, min_photos: 25}
+    scenario: {age_days: 62, faults: [slow_lead_response]}
+
+  - stock_id: "4642"
+    showcase: "Late, but no single broken step (many similar cars nearby): LotLens does not invent a cause"
+    pick: {make: Chevrolet, model: Equinox, year_min: 2018, year_max: 2024, high_supply: true, min_photos: 25}
+    scenario: {age_days: 66, faults: []}
+
+  - stock_id: "4733"
+    showcase: "Repair delay, still not live -> Step 1"
+    pick: {make: Nissan, model: Rogue, year_min: 2018, year_max: 2023, min_photos: 20}
+    scenario: {age_days: 17, faults: [slow_recon], repair_days: 19}
+
+  - stock_id: "4856"
+    showcase: "Thin description that names none of its features -> Step 4"
+    pick: {make: Hyundai, model: Tucson, year_min: 2018, year_max: 2023, min_photos: 25}
+    scenario: {age_days: 60, faults: [], description: thin}
+
+  - stock_id: "4917"
+    showcase: "Features not listed: completeness Weak, Step 4 weak but not failing (no single broken step yet); description rewrite drafted"
+    pick: {make: Subaru, model: Outback, year_min: 2019, year_max: 2023, min_photos: 25, min_features: 4, max_price_pct: 3}
+    scenario: {age_days: 48, faults: [], description: omit_features}
+
+  - stock_id: "5034"
+    showcase: "Few photos (real photo count) -> Step 4"
+    pick: {make: BMW, model: X3, year_min: 2017, year_max: 2023, max_photos_ratio: 0.3}
+    scenario: {age_days: 70, faults: []}
+
+  - stock_id: "5208"
+    showcase: "Slow photos only; remove photos live to make Step 4 fail"
+    pick: {make: Mazda, model: CX-5, year_min: 2018, year_max: 2023, min_photos: 30}
+    scenario: {age_days: 47, faults: [slow_photos], photo_days: 9}

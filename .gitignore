@@ -1,0 +1,31 @@
+# secrets
+.env
+*.key
+
+# local editor and agent settings
+.claude/
+.vscode/
+.idea/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / build output
+node_modules/
+frontend/dist/
+dist/
+
+# raw downloads and the full build database (rebuilt by the scripts)
+data/raw/
+data/build/
+
+# runtime copies, logs, build caches, the submission ZIP
+*.log
+*.tsbuildinfo
+*.zip
+lotlens_runtime.db
+.DS_Store
+Thumbs.db

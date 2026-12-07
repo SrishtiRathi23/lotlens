@@ -1,0 +1,50 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "./styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { background: var(--canvas); color: var(--ink); }
+  body { font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 600; letter-spacing: -0.01em; }
+  /* every number lines up */
+  body, input, textarea, button, table { font-variant-numeric: tabular-nums; }
+  a { color: var(--green-700); text-underline-offset: 3px; }
+  a:hover { color: var(--ink); }
+  ::selection { background: var(--amber-50); color: var(--ink); }
+  /* Amber 2 px focus ring with a 2 px white offset (PRD 10.5) */
+  :focus-visible {
+    outline: 2px solid var(--amber-500);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #fff;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .card { background: var(--surface); border-radius: 14px; box-shadow: var(--elev-1), var(--bevel); border: 1px solid var(--line); }
+  .card-raised { background: var(--surface); border-radius: 14px; box-shadow: var(--elev-2), var(--bevel); border: 1px solid var(--line); }
+  .tile { background: var(--surface); border-radius: 10px; box-shadow: var(--elev-1), var(--bevel); border: 1px solid var(--line); }
+  .chip { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 2px 10px; font-size: 12px; line-height: 20px; font-weight: 500; white-space: nowrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; padding: 8px 14px; font-size: 14px; font-weight: 600; transition: transform .12s ease, box-shadow .12s ease, background .12s ease; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--green-700); color: #fff; box-shadow: var(--elev-1); }
+  .btn-primary:hover { background: #185c3d; }
+  .btn-primary:disabled { background: var(--ink-3); cursor: not-allowed; }
+  .btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--elev-1), var(--bevel); }
+  .btn-ghost:hover { background: var(--surface-raised); }
+  .label { font-size: 12px; line-height: 16px; color: var(--ink-2); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+  .num { font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sheen { pointer-events: none; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity .2s ease; }
+}
+
+/* Reduced motion: no drift, tilt, flips or count-ups (PRD 10.2) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

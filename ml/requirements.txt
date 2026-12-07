@@ -1,0 +1,9 @@
+# Offline build (data, simulation, models, evaluation) and tests. Python 3.11.
+-r ../backend/requirements.txt
+pandas==3.1.2
+pyarrow==26.0.1
+lifelines==0.30.0
+lightgbm==4.7.0
+scikit-learn==1.9.1
+httpx==0.29.0
+pytest==9.2.0

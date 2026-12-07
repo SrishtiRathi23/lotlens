@@ -1,0 +1,17 @@
+# Render blueprint (free tier): one Docker web service. Set GEMINI_API_KEY in the dashboard if you want live drafts.
+services:
+  - type: web
+    name: lotlens
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: HOLDING_COST_PER_DAY
+        value: "40"
